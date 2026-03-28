@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Home Page</title>
+  <style>
+    :root {
+      --primary: #127fff;
+      --primary-dark: #0b67d1;
+      --text: #1c1c1c;
+      --muted: #666;
+      --border: #e5e7eb;
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --soft-blue: #e8f1ff;
+      --orange: #ff9017;
+      --teal: #56c3d5;
+      --success: #0f9d58;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --container: 1280px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 160px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #58a6ff, #127fff);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand h1 {
+      font-size: 28px;
+      color: #4d7cff;
+    }
+
+    .search-area {
+      flex: 1 1 520px;
+      display: flex;
+      align-items: stretch;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .search-area input {
+      border: none;
+      outline: none;
+      padding: 14px 16px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-area select {
+      border: none;
+      border-left: 1px solid var(--border);
+      outline: none;
+      padding: 0 12px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .search-area button {
+      border: none;
+      background: var(--primary);
+      color: white;
+      padding: 0 24px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      font-weight: 600;
+    }
+
+    .search-area button:hover {
+      background: var(--primary-dark);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .action-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #6b7280;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .action-icon {
+      font-size: 20px;
+    }
+
+    .nav-row {
+      background: white;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .menu-left,
+    .menu-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .menu-left a,
+    .menu-right button,
+    .hamburger {
+      color: #374151;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .hamburger {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .hero-section {
+      padding: 20px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr 260px;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar {
+      padding: 12px;
+    }
+
+    .category-list {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+    }
+
+    .category-list button {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 11px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #555;
+      transition: 0.2s ease;
+    }
+
+    .category-list button.active,
+    .category-list button:hover {
+      background: var(--soft-blue);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-banner {
+      position: relative;
+      min-height: 360px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #c9f0e6 0%, #a7e3d3 45%, #8ad7c6 100%);
+      padding: 40px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-copy {
+      max-width: 360px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-copy p {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .hero-copy h2 {
+      font-size: 44px;
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+
+    .hero-copy button {
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: none;
+      background: white;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-art {
+      position: relative;
+      flex: 1;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mock-laptop {
+      width: 280px;
+      height: 170px;
+      background: linear-gradient(135deg, #262c36, #0d1117);
+      border-radius: 14px;
+      transform: rotate(-18deg);
+      position: absolute;
+      top: 5px;
+      right: 80px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+      border: 8px solid #d9dde3;
+    }
+
+    .mock-phone {
+      width: 110px;
+      height: 200px;
+      background: linear-gradient(180deg, #0b0f14, #1e293b);
+      border: 6px solid #dfe3ea;
+      border-radius: 22px;
+      position: absolute;
+      right: 30px;
+      bottom: 20px;
+      transform: rotate(18deg);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .mock-headphones {
+      width: 180px;
+      height: 180px;
+      border: 16px solid #111827;
+      border-top-color: #111827;
+      border-bottom-color: transparent;
+      border-left-color: #111827;
+      border-right-color: #111827;
+      border-radius: 50%;
+      position: absolute;
+      right: 120px;
+      top: 90px;
+      transform: rotate(8deg);
+    }
+
+    .ear-pad-left,
+    .ear-pad-right {
+      width: 42px;
+      height: 76px;
+      background: #111827;
+      border-radius: 22px;
+      position: absolute;
+      bottom: 4px;
+    }
+
+    .ear-pad-left { left: 18px; }
+    .ear-pad-right { right: 18px; }
+
+    .user-panel {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .user-card {
+      background: #f3f7ff;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #dbeafe;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 10px;
+      font-size: 24px;
+    }
+
+    .user-card p {
+      color: #555;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-light {
+      background: white;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      margin-top: 8px;
+    }
+
+    .promo-box {
+      border-radius: 12px;
+      padding: 18px 16px;
+      color: white;
+      font-weight: 700;
+      min-height: 96px;
+      display: flex;
+      align-items: center;
+    }
+
+    .promo-orange { background: var(--orange); }
+    .promo-teal { background: var(--teal); }
+
+    .section {
+      margin: 18px 0;
+    }
+
+    .deal-grid {
+      display: grid;
+      grid-template-columns: 260px repeat(5, 1fr);
+      overflow: hidden;
+    }
+
+    .deal-timer {
+      padding: 22px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .deal-timer h3,
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 4px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .time-box {
+      background: #4b5563;
+      color: white;
+      border-radius: 8px;
+      min-width: 58px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .time-box strong {
+      display: block;
+      font-size: 20px;
+    }
+
+    .product-mini {
+      padding: 18px 14px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      min-height: 230px;
+    }
+
+    .product-mini:last-child { border-right: none; }
+
+    .product-img {
+      width: 108px;
+      height: 108px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #edf2f7, #dbeafe);
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+    }
+
+    .badge {
+      padding: 6px 10px;
+      background: #ffe7e7;
+      color: #ff4d4f;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .category-products {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      overflow: hidden;
+    }
+
+    .feature-banner {
+      min-height: 260px;
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #fff5e7, #ecfdf5);
+    }
+
+    .feature-banner.alt {
+      background: linear-gradient(135deg, #ede9fe, #e0f2fe);
+    }
+
+    .feature-banner h3 {
+      font-size: 34px;
+      line-height: 1.1;
+      max-width: 220px;
+    }
+
+    .feature-banner .btn-light {
+      width: fit-content;
+      margin-top: 18px;
+      color: var(--text);
+      border-color: #ddd;
+    }
+
+    .banner-decor {
+      position: absolute;
+      bottom: -12px;
+      left: 20px;
+      font-size: 94px;
+      opacity: 0.18;
+    }
+
+    .products-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .small-product {
+      padding: 18px 16px;
+      min-height: 130px;
+      border-left: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .small-product:nth-last-child(-n+4) {
+      border-bottom: none;
+    }
+
+    .small-product h4 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .small-product .thumb {
+      width: 74px;
+      height: 74px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fff7ed, #e0f2fe);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 34px;
+    }
+
+    .quote-section {
+      background: linear-gradient(135deg, rgba(18,127,255,0.96), rgba(86,195,213,0.9));
+      overflow: hidden;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.1fr 420px;
+      gap: 30px;
+      align-items: center;
+      color: white;
+      position: relative;
+    }
+
+    .quote-copy h3 {
+      font-size: 42px;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      max-width: 450px;
+    }
+
+    .quote-copy p {
+      max-width: 500px;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .quote-form {
+      background: rgba(255,255,255,0.96);
+      padding: 24px;
+      border-radius: 14px;
+      color: var(--text);
+    }
+
+    .quote-form h4 {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .field,
+    .field-row input,
+    .field-row select,
+    .quote-form textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      outline: none;
+      transition: 0.2s ease;
+      background: white;
+    }
+
+    .field:focus,
+    .field-row input:focus,
+    .field-row select:focus,
+    .quote-form textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(18, 127, 255, 0.1);
+    }
+
+    .quote-form textarea {
+      resize: vertical;
+      min-height: 110px;
+      margin: 14px 0;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 100px;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .recommend-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.1);
+    }
+
+    .product-card .product-photo {
+      height: 180px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 72px;
+      background: linear-gradient(135deg, #f8fafc, #e5eefc);
+    }
+
+    .product-card .price {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .product-card .title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .product-card .desc {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .service-top {
+      height: 140px;
+      display: grid;
+      place-items: center;
+      font-size: 56px;
+      color: white;
+    }
+
+    .service-card:nth-child(1) .service-top { background: linear-gradient(135deg, #a16207, #f59e0b); }
+    .service-card:nth-child(2) .service-top { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+    .service-card:nth-child(3) .service-top { background: linear-gradient(135deg, #2563eb, #0ea5e9); }
+    .service-card:nth-child(4) .service-top { background: linear-gradient(135deg, #f97316, #ef4444); }
+
+    .service-content {
+      padding: 18px;
+      min-height: 92px;
+      font-weight: 700;
+    }
+
+    .service-float {
+      position: absolute;
+      right: 16px;
+      top: 112px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #dbeafe;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      font-size: 20px;
+    }
+
+    .regions {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px 18px;
+    }
+
+    .region-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+    }
+
+    .flag {
+      font-size: 24px;
+    }
+
+    .region-item small {
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .newsletter {
+      text-align: center;
+      padding: 36px 18px;
+    }
+
+    .newsletter h3 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .newsletter p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input {
+      width: min(100%, 340px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      background: white;
+    }
+
+    footer {
+      background: white;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(4, 1fr);
+      gap: 26px;
+      padding: 34px 0;
+    }
+
+    .footer-brand p,
+    .footer-col a {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col h4 {
+      margin-bottom: 4px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .socials span {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #eff6ff;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #111827;
+      color: white;
+      padding: 14px 18px;
+      border-radius: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: 0.25s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1200px) {
+      .hero-grid,
+      .deal-grid,
+      .category-products,
+      .quote-section,
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .products-grid-4,
+      .recommend-grid,
+      .services-grid,
+      .regions {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .deal-grid {
+        gap: 0;
+      }
+
+      .product-mini,
+      .small-product {
+        border-right: none;
+      }
+
+      .hero-banner {
+        min-height: 320px;
+      }
+
+      .mock-laptop {
+        right: 70px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .topbar-inner,
+      .nav-inner {
+        align-items: stretch;
+      }
+
+      .search-area {
+        order: 3;
+        width: 100%;
+      }
+
+      .top-actions {
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .menu-left {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 10px;
+      }
+
+      .menu-left.show {
+        display: flex;
+      }
+
+      .mobile-menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 22px;
+      }
+
+      .hero-copy h2,
+      .quote-copy h3,
+      .section-title,
+      .deal-timer h3,
+      .newsletter h3 {
+        font-size: 34px;
+      }
+
+      .hero-art {
+        width: 100%;
+        min-height: 250px;
+      }
+
+      .mock-laptop {
+        width: 220px;
+        height: 140px;
+        right: 70px;
+        top: 10px;
+      }
+
+      .mock-phone {
+        width: 90px;
+        height: 170px;
+      }
+
+      .mock-headphones {
+        width: 140px;
+        height: 140px;
+        right: 90px;
+        top: 90px;
+      }
+
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: min(100% - 20px, var(--container));
+      }
+
+      .brand h1 {
+        font-size: 24px;
+      }
+
+      .search-area {
+        flex-direction: column;
+        border: none;
+        gap: 10px;
+        background: transparent;
+      }
+
+      .search-area input,
+      .search-area select,
+      .search-area button {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        min-height: 48px;
+      }
+
+      .hero-copy h2,
+      .quote-copy h3,
+      .section-title,
+      .deal-timer h3,
+      .newsletter h3,
+      .feature-banner h3 {
+        font-size: 28px;
+      }
+
+      .products-grid-4,
+      .recommend-grid,
+      .services-grid,
+      .regions {
+        grid-template-columns: 1fr;
+      }
+
+      .mock-laptop {
+        width: 180px;
+        height: 114px;
+        right: 52px;
+      }
+
+      .mock-phone {
+        width: 76px;
+        height: 144px;
+        right: 10px;
+      }
+
+      .mock-headphones {
+        width: 110px;
+        height: 110px;
+        right: 72px;
+        top: 100px;
+        border-width: 12px;
+      }
+
+      .ear-pad-left,
+      .ear-pad-right {
+        width: 28px;
+        height: 58px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo">👜</div>
+        <h1 data-i18n="brand">Brand</h1>
+      </a>
+
+      <form class="search-area" id="searchForm">
+        <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search" />
+        <select id="searchCategory">
+          <option value="all" data-i18n="allCategory">All category</option>
+          <option value="electronics">Electronics</option>
+          <option value="fashion">Fashion</option>
+          <option value="home">Home</option>
+        </select>
+        <button type="submit" data-i18n="searchBtn">Search</button>
+      </form>
+
+      <div class="top-actions">
+        <div class="action-item"><span class="action-icon">👤</span><span data-i18n="profile">Profile</span></div>
+        <div class="action-item"><span class="action-icon">💬</span><span data-i18n="message">Message</span></div>
+        <div class="action-item"><span class="action-icon">❤</span><span data-i18n="orders">Orders</span></div>
+        <div class="action-item"><span class="action-icon">🛒</span><span data-i18n="cart">My cart</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-row">
+    <div class="container nav-inner">
+      <div class="menu-left" id="mobileNav">
+        <button class="hamburger"><span>☰</span><span data-i18n="allCategory">All category</span></button>
+        <a href="#deals" data-i18n="hotOffers">Hot offers</a>
+        <a href="#gift" data-i18n="giftBoxes">Gift boxes</a>
+        <a href="#projects" data-i18n="projects">Projects</a>
+        <a href="#menu" data-i18n="menuItem">Menu item</a>
+        <a href="#help" data-i18n="help">Help</a>
+      </div>
+
+      <button class="hamburger mobile-menu-toggle" id="menuToggle"><span>☰</span><span>Menu</span></button>
+
+      <div class="menu-right">
+        <select id="langSwitcher" aria-label="Language selector">
+          <option value="en">English</option>
+          <option value="ur">اردو</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button id="shipBtn">🚚 <span data-i18n="shipTo">Ship to</span> 🇩🇪</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <aside class="card sidebar">
+          <ul class="category-list" id="categoryList">
+            <li><button class="active" data-i18n="catAutomobiles">Automobiles</button></li>
+            <li><button data-i18n="catClothes">Clothes and wear</button></li>
+            <li><button data-i18n="catHome">Home interiors</button></li>
+            <li><button data-i18n="catComputer">Computer and tech</button></li>
+            <li><button data-i18n="catTools">Tools, equipments</button></li>
+            <li><button data-i18n="catSports">Sports and outdoor</button></li>
+            <li><button data-i18n="catAnimal">Animal and pets</button></li>
+            <li><button data-i18n="catMachinery">Machinery tools</button></li>
+            <li><button data-i18n="catMore">More category</button></li>
+          </ul>
+        </aside>
+
+        <section class="card hero-banner">
+          <div class="hero-copy">
+            <p data-i18n="heroSubtitle">Latest trending</p>
+            <h2 data-i18n="heroTitle">Electronic items</h2>
+            <button data-i18n="learnMore">Learn more</button>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="mock-laptop"></div>
+            <div class="mock-headphones">
+              <div class="ear-pad-left"></div>
+              <div class="ear-pad-right"></div>
+            </div>
+            <div class="mock-phone"></div>
+          </div>
+        </section>
+
+        <aside class="user-panel">
+          <div class="user-card card">
+            <div class="avatar">👤</div>
+            <p data-i18n="userWelcome">Hi, user<br />let's get stated</p>
+            <button class="btn btn-primary" style="width:100%;" data-i18n="joinNow">Join now</button>
+            <button class="btn btn-light" style="width:100%;" data-i18n="login">Log in</button>
+          </div>
+          <div class="promo-box promo-orange" data-i18n="promo1">Get US $10 off with a new supplier</div>
+          <div class="promo-box promo-teal" data-i18n="promo2">Send quotes with supplier preferences</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="deals">
+      <div class="container card deal-grid">
+        <div class="deal-timer">
+          <div>
+            <h3 data-i18n="dealsTitle">Deals and offers</h3>
+            <p class="muted" data-i18n="dealsSubtitle">Hygiene equipments</p>
+          </div>
+          <div class="countdown" id="countdown">
+            <div class="time-box"><strong id="days">04</strong><span data-i18n="days">Days</span></div>
+            <div class="time-box"><strong id="hours">13</strong><span data-i18n="hours">Hour</span></div>
+            <div class="time-box"><strong id="mins">34</strong><span data-i18n="min">Min</span></div>
+            <div class="time-box"><strong id="secs">56</strong><span data-i18n="sec">Sec</span></div>
+          </div>
+        </div>
+
+        <div class="product-mini">
+          <div class="product-img">⌚</div>
+          <div>
+            <div>Smart watches</div>
+            <span class="badge">-25%</span>
+          </div>
+        </div>
+        <div class="product-mini">
+          <div class="product-img">💻</div>
+          <div>
+            <div>Laptops</div>
+            <span class="badge">-15%</span>
+          </div>
+        </div>
+        <div class="product-mini">
+          <div class="product-img">📷</div>
+          <div>
+            <div>GoPro cameras</div>
+            <span class="badge">-40%</span>
+          </div>
+        </div>
+        <div class="product-mini">
+          <div class="product-img">🎧</div>
+          <div>
+            <div>Headphones</div>
+            <span class="badge">-25%</span>
+          </div>
+        </div>
+        <div class="product-mini">
+          <div class="product-img">📱</div>
+          <div>
+            <div>Canon cameras</div>
+            <span class="badge">-25%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gift">
+      <div class="container card category-products">
+        <div class="feature-banner">
+          <div>
+            <h3 data-i18n="homeOutdoor">Home and outdoor</h3>
+            <button class="btn btn-light" data-i18n="sourceNow">Source now</button>
+          </div>
+          <div class="banner-decor">🪴</div>
+        </div>
+
+        <div class="products-grid-4">
+          <div class="small-product"><div><h4>Soft chairs</h4><small class="muted">From USD 19</small></div><div class="thumb">🪑</div></div>
+          <div class="small-product"><div><h4>Sofa & chair</h4><small class="muted">From USD 19</small></div><div class="thumb">🛋</div></div>
+          <div class="small-product"><div><h4>Kitchen dishes</h4><small class="muted">From USD 19</small></div><div class="thumb">🍽</div></div>
+          <div class="small-product"><div><h4>Smart watches</h4><small class="muted">From USD 19</small></div><div class="thumb">⌚</div></div>
+          <div class="small-product"><div><h4>Kitchen mixer</h4><small class="muted">From USD 100</small></div><div class="thumb">🥣</div></div>
+          <div class="small-product"><div><h4>Blenders</h4><small class="muted">From USD 39</small></div><div class="thumb">🧃</div></div>
+          <div class="small-product"><div><h4>Home appliance</h4><small class="muted">From USD 19</small></div><div class="thumb">🍞</div></div>
+          <div class="small-product"><div><h4>Coffee maker</h4><small class="muted">From USD 10</small></div><div class="thumb">☕</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container card category-products">
+        <div class="feature-banner alt">
+          <div>
+            <h3 data-i18n="consumerElectronic">Consumer electronics and gadgets</h3>
+            <button class="btn btn-light" data-i18n="sourceNow">Source now</button>
+          </div>
+          <div class="banner-decor">🎧</div>
+        </div>
+
+        <div class="products-grid-4">
+          <div class="small-product"><div><h4>Smart watches</h4><small class="muted">From USD 19</small></div><div class="thumb">⌚</div></div>
+          <div class="small-product"><div><h4>Cameras</h4><small class="muted">From USD 89</small></div><div class="thumb">📷</div></div>
+          <div class="small-product"><div><h4>Headphones</h4><small class="muted">From USD 10</small></div><div class="thumb">🎧</div></div>
+          <div class="small-product"><div><h4>Smart watches</h4><small class="muted">From USD 90</small></div><div class="thumb">⌚</div></div>
+          <div class="small-product"><div><h4>Gaming set</h4><small class="muted">From USD 35</small></div><div class="thumb">🎮</div></div>
+          <div class="small-product"><div><h4>Laptops & PC</h4><small class="muted">From USD 340</small></div><div class="thumb">💻</div></div>
+          <div class="small-product"><div><h4>Smartphones</h4><small class="muted">From USD 19</small></div><div class="thumb">📱</div></div>
+          <div class="small-product"><div><h4>Electric kettle</h4><small class="muted">From USD 240</small></div><div class="thumb">🫖</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container card quote-section">
+        <div class="quote-copy">
+          <h3 data-i18n="quoteTitle">An easy way to send requests to all suppliers</h3>
+          <p data-i18n="quoteText">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt.</p>
+        </div>
+
+        <form class="quote-form" id="quoteForm">
+          <h4 data-i18n="quoteFormTitle">Send quote to suppliers</h4>
+          <input class="field" type="text" id="itemName" data-i18n-placeholder="whatItem" placeholder="What item you need?" required />
+          <textarea id="details" data-i18n-placeholder="typeMore" placeholder="Type more details"></textarea>
+          <div class="field-row">
+            <input type="number" id="qty" min="1" value="1" />
+            <select id="qtyUnit">
+              <option>Pcs</option>
+              <option>Box</option>
+              <option>Set</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit" data-i18n="sendInquiry">Send inquiry</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="recommended">Recommended items</h2>
+        <div class="recommend-grid" style="margin-top:18px;">
+          <article class="card product-card"><div class="product-photo">👕</div><div class="price">$10.30</div><div class="title">T-shirts with multiple colors, for men</div><div class="desc">Casual cotton style</div></article>
+          <article class="card product-card"><div class="product-photo">🧥</div><div class="price">$10.30</div><div class="title">Jeans shorts for men blue color</div><div class="desc">Premium streetwear</div></article>
+          <article class="card product-card"><div class="product-photo">🧥</div><div class="price">$12.50</div><div class="title">Brown winter coat medium size</div><div class="desc">Warm seasonal outfit</div></article>
+          <article class="card product-card"><div class="product-photo">👝</div><div class="price">$34.00</div><div class="title">Jeans bag for travel for men</div><div class="desc">Modern leather wallet</div></article>
+          <article class="card product-card"><div class="product-photo">🎒</div><div class="price">$99.00</div><div class="title">Leather wallet</div><div class="desc">Stylish backpack option</div></article>
+          <article class="card product-card"><div class="product-photo">🩳</div><div class="price">$9.99</div><div class="title">Canon camera black, 100x zoom</div><div class="desc">Best seller collection</div></article>
+          <article class="card product-card"><div class="product-photo">🎧</div><div class="price">$8.99</div><div class="title">Headset for gaming with mic</div><div class="desc">Clear sound performance</div></article>
+          <article class="card product-card"><div class="product-photo">🎒</div><div class="price">$10.30</div><div class="title">Smartwatch silver color modern</div><div class="desc">Minimal modern pick</div></article>
+          <article class="card product-card"><div class="product-photo">🏺</div><div class="price">$10.30</div><div class="title">Blue wallet for men leather material</div><div class="desc">Decor & accessories</div></article>
+          <article class="card product-card"><div class="product-photo">☕</div><div class="price">$80.95</div><div class="title">Jeans bag for travel for men</div><div class="desc">Useful kitchen product</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="services">Our extra services</h2>
+        <div class="services-grid" style="margin-top:18px;">
+          <article class="card service-card"><div class="service-top">📦</div><div class="service-float">🔍</div><div class="service-content">Source from Industry Hubs</div></article>
+          <article class="card service-card"><div class="service-top">🎨</div><div class="service-float">📝</div><div class="service-content">Customize Your Products</div></article>
+          <article class="card service-card"><div class="service-top">✈️</div><div class="service-float">➤</div><div class="service-content">Fast, reliable shipping by ocean or air</div></article>
+          <article class="card service-card"><div class="service-top">🧑‍🔧</div><div class="service-float">🛡</div><div class="service-content">Product monitoring and inspection</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="suppliers">Suppliers by region</h2>
+        <div class="regions" style="margin-top:18px;">
+          <div class="card region-item"><span class="flag">🇦🇪</span><div><strong>Arabic Emirates</strong><small>shopname.ae</small></div></div>
+          <div class="card region-item"><span class="flag">🇦🇺</span><div><strong>Australia</strong><small>shopname.au</small></div></div>
+          <div class="card region-item"><span class="flag">🇺🇸</span><div><strong>United States</strong><small>shopname.us</small></div></div>
+          <div class="card region-item"><span class="flag">🇷🇺</span><div><strong>Russia</strong><small>shopname.ru</small></div></div>
+          <div class="card region-item"><span class="flag">🇮🇹</span><div><strong>Italy</strong><small>shopname.it</small></div></div>
+          <div class="card region-item"><span class="flag">🇩🇰</span><div><strong>Denmark</strong><small>denmark.com.dk</small></div></div>
+          <div class="card region-item"><span class="flag">🇫🇷</span><div><strong>France</strong><small>shopname.com.fr</small></div></div>
+          <div class="card region-item"><span class="flag">🇦🇪</span><div><strong>Arab Emirates</strong><small>shopname.ae</small></div></div>
+          <div class="card region-item"><span class="flag">🇨🇳</span><div><strong>China</strong><small>shopname.cn</small></div></div>
+          <div class="card region-item"><span class="flag">🇬🇧</span><div><strong>Great Britain</strong><small>shopname.co.uk</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container card newsletter">
+        <h3 data-i18n="newsletterTitle">Subscribe on our newsletter</h3>
+        <p data-i18n="newsletterText">Get daily news on upcoming offers from many suppliers all over the world</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Email" required />
+          <button class="btn btn-primary" type="submit" data-i18n="subscribe">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a href="#" class="brand" style="margin-bottom:12px; display:inline-flex;">
+          <div class="brand-logo">👜</div>
+          <h1 style="font-size:26px;">Brand</h1>
+        </a>
+        <p data-i18n="footerText">Best information about the company goes here but now lorem ipsum is</p>
+        <div class="socials">
+          <span>📘</span>
+          <span>🐦</span>
+          <span>💼</span>
+          <span>📸</span>
+          <span>▶</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="#">About Us</a>
+        <a href="#">Find store</a>
+        <a href="#">Categories</a>
+        <a href="#">Blogs</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Partnership</h4>
+        <a href="#">About Us</a>
+        <a href="#">Find store</a>
+        <a href="#">Categories</a>
+        <a href="#">Blogs</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Information</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Money Refund</a>
+        <a href="#">Shipping</a>
+        <a href="#">Contact us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>For users</h4>
+        <a href="#">Login</a>
+        <a href="#">Register</a>
+        <a href="#">Settings</a>
+        <a href="#">My Orders</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2023 Ecommerce.</span>
+      <span id="footerLang">🌐 English</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const translations = {
+      en: {
+        brand: 'Brand',
+        searchPlaceholder: 'Search',
+        allCategory: 'All category',
+        searchBtn: 'Search',
+        profile: 'Profile',
+        message: 'Message',
+        orders: 'Orders',
+        cart: 'My cart',
+        hotOffers: 'Hot offers',
+        giftBoxes: 'Gift boxes',
+        projects: 'Projects',
+        menuItem: 'Menu item',
+        help: 'Help',
+        shipTo: 'Ship to',
+        catAutomobiles: 'Automobiles',
+        catClothes: 'Clothes and wear',
+        catHome: 'Home interiors',
+        catComputer: 'Computer and tech',
+        catTools: 'Tools, equipments',
+        catSports: 'Sports and outdoor',
+        catAnimal: 'Animal and pets',
+        catMachinery: 'Machinery tools',
+        catMore: 'More category',
+        heroSubtitle: 'Latest trending',
+        heroTitle: 'Electronic items',
+        learnMore: 'Learn more',
+        userWelcome: "Hi, user<br />let's get stated",
+        joinNow: 'Join now',
+        login: 'Log in',
+        promo1: 'Get US $10 off with a new supplier',
+        promo2: 'Send quotes with supplier preferences',
+        dealsTitle: 'Deals and offers',
+        dealsSubtitle: 'Hygiene equipments',
+        days: 'Days',
+        hours: 'Hour',
+        min: 'Min',
+        sec: 'Sec',
+        homeOutdoor: 'Home and outdoor',
+        sourceNow: 'Source now',
+        consumerElectronic: 'Consumer electronics and gadgets',
+        quoteTitle: 'An easy way to send requests to all suppliers',
+        quoteText: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt.',
+        quoteFormTitle: 'Send quote to suppliers',
+        whatItem: 'What item you need?',
+        typeMore: 'Type more details',
+        sendInquiry: 'Send inquiry',
+        recommended: 'Recommended items',
+        services: 'Our extra services',
+        suppliers: 'Suppliers by region',
+        newsletterTitle: 'Subscribe on our newsletter',
+        newsletterText: 'Get daily news on upcoming offers from many suppliers all over the world',
+        subscribe: 'Subscribe',
+        footerText: 'Best information about the company goes here but now lorem ipsum is',
+        searchToast: 'Search feature is ready to connect with backend.',
+        quoteToast: 'Inquiry submitted successfully!',
+        newsletterToast: 'Subscribed successfully!'
+      },
+      ur: {
+        brand: 'برانڈ',
+        searchPlaceholder: 'تلاش کریں',
+        allCategory: 'تمام کیٹیگری',
+        searchBtn: 'سرچ',
+        profile: 'پروفائل',
+        message: 'پیغام',
+        orders: 'آرڈرز',
+        cart: 'میرا کارٹ',
+        hotOffers: 'ہاٹ آفرز',
+        giftBoxes: 'گفٹ باکسز',
+        projects: 'پروجیکٹس',
+        menuItem: 'مینو آئٹم',
+        help: 'مدد',
+        shipTo: 'شپ ٹو',
+        catAutomobiles: 'گاڑیاں',
+        catClothes: 'کپڑے اور فیشن',
+        catHome: 'گھر کی سجاوٹ',
+        catComputer: 'کمپیوٹر اور ٹیک',
+        catTools: 'ٹولز اور سامان',
+        catSports: 'اسپورٹس اور آؤٹ ڈور',
+        catAnimal: 'جانور اور پالتو',
+        catMachinery: 'مشینری ٹولز',
+        catMore: 'مزید کیٹیگری',
+        heroSubtitle: 'تازہ ترین ٹرینڈنگ',
+        heroTitle: 'الیکٹرانک آئٹمز',
+        learnMore: 'مزید جانیں',
+        userWelcome: 'ہیلو یوزر<br />آئیے شروع کرتے ہیں',
+        joinNow: 'ابھی جوائن کریں',
+        login: 'لاگ اِن',
+        promo1: 'نئے سپلائر کے ساتھ 10 ڈالر تک رعایت',
+        promo2: 'سپلائر ترجیحات کے ساتھ کوٹس بھیجیں',
+        dealsTitle: 'ڈیلز اور آفرز',
+        dealsSubtitle: 'ہائجین آلات',
+        days: 'دن',
+        hours: 'گھنٹے',
+        min: 'منٹ',
+        sec: 'سیکنڈ',
+        homeOutdoor: 'گھر اور آؤٹ ڈور',
+        sourceNow: 'ابھی سورس کریں',
+        consumerElectronic: 'کنزیومر الیکٹرانکس اور گیجٹس',
+        quoteTitle: 'تمام سپلائرز کو ریکوئسٹ بھیجنے کا آسان طریقہ',
+        quoteText: 'آسانی سے اپنی ضرورت کے مطابق سپلائرز کو ریکوئسٹ بھیجیں اور بہتر آفرز حاصل کریں۔',
+        quoteFormTitle: 'سپلائرز کو کوٹ بھیجیں',
+        whatItem: 'آپ کو کون سی چیز چاہیے؟',
+        typeMore: 'مزید تفصیل لکھیں',
+        sendInquiry: 'انکوائری بھیجیں',
+        recommended: 'تجویز کردہ آئٹمز',
+        services: 'ہماری اضافی سروسز',
+        suppliers: 'علاقے کے حساب سے سپلائرز',
+        newsletterTitle: 'ہمارا نیوز لیٹر سبسکرائب کریں',
+        newsletterText: 'دنیا بھر کے سپلائرز کی نئی آفرز کی روزانہ اپڈیٹس حاصل کریں',
+        subscribe: 'سبسکرائب',
+        footerText: 'کمپنی کے بارے میں بہترین معلومات یہاں شامل کی جا سکتی ہیں',
+        searchToast: 'سرچ فیچر بیک اینڈ کے ساتھ جوڑنے کے لیے تیار ہے۔',
+        quoteToast: 'انکوائری کامیابی سے جمع ہو گئی!',
+        newsletterToast: 'آپ کامیابی سے سبسکرائب ہو گئے!'
+      },
+      ar: {
+        brand: 'العلامة',
+        searchPlaceholder: 'ابحث',
+        allCategory: 'كل الفئات',
+        searchBtn: 'بحث',
+        profile: 'الملف الشخصي',
+        message: 'الرسائل',
+        orders: 'الطلبات',
+        cart: 'سلتي',
+        hotOffers: 'العروض الساخنة',
+        giftBoxes: 'صناديق الهدايا',
+        projects: 'المشاريع',
+        menuItem: 'عنصر القائمة',
+        help: 'مساعدة',
+        shipTo: 'الشحن إلى',
+        catAutomobiles: 'السيارات',
+        catClothes: 'الملابس والأزياء',
+        catHome: 'ديكورات المنزل',
+        catComputer: 'الكمبيوتر والتقنية',
+        catTools: 'الأدوات والمعدات',
+        catSports: 'الرياضة والهواء الطلق',
+        catAnimal: 'الحيوانات الأليفة',
+        catMachinery: 'أدوات الماكينات',
+        catMore: 'المزيد من الفئات',
+        heroSubtitle: 'الأكثر رواجًا',
+        heroTitle: 'المنتجات الإلكترونية',
+        learnMore: 'اعرف المزيد',
+        userWelcome: 'مرحبًا أيها المستخدم<br />لنبدأ الآن',
+        joinNow: 'انضم الآن',
+        login: 'تسجيل الدخول',
+        promo1: 'احصل على خصم 10 دولارات مع مورد جديد',
+        promo2: 'أرسل عروض الأسعار حسب تفضيلات المورد',
+        dealsTitle: 'الصفقات والعروض',
+        dealsSubtitle: 'معدات النظافة',
+        days: 'يوم',
+        hours: 'ساعة',
+        min: 'دقيقة',
+        sec: 'ثانية',
+        homeOutdoor: 'المنزل والخارج',
+        sourceNow: 'اطلب الآن',
+        consumerElectronic: 'الإلكترونيات الاستهلاكية والأدوات',
+        quoteTitle: 'طريقة سهلة لإرسال الطلبات إلى جميع الموردين',
+        quoteText: 'أرسل طلبك بسهولة إلى الموردين واحصل على عروض أفضل بسرعة.',
+        quoteFormTitle: 'أرسل عرض سعر إلى الموردين',
+        whatItem: 'ما العنصر الذي تحتاجه؟',
+        typeMore: 'اكتب المزيد من التفاصيل',
+        sendInquiry: 'إرسال الطلب',
+        recommended: 'عناصر موصى بها',
+        services: 'خدماتنا الإضافية',
+        suppliers: 'الموردون حسب المنطقة',
+        newsletterTitle: 'اشترك في النشرة البريدية',
+        newsletterText: 'احصل على أخبار يومية عن العروض القادمة من الموردين حول العالم',
+        subscribe: 'اشتراك',
+        footerText: 'يمكن وضع أفضل معلومات عن الشركة هنا',
+        searchToast: 'ميزة البحث جاهزة للربط مع الواجهة الخلفية.',
+        quoteToast: 'تم إرسال الطلب بنجاح!',
+        newsletterToast: 'تم الاشتراك بنجاح!'
+      }
+    };
+
+    const langSwitcher = document.getElementById('langSwitcher');
+    const footerLang = document.getElementById('footerLang');
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const toast = document.getElementById('toast');
+    const quoteForm = document.getElementById('quoteForm');
+    const newsletterForm = document.getElementById('newsletterForm');
+    const searchForm = document.getElementById('searchForm');
+    const categoryButtons = document.querySelectorAll('#categoryList button');
+
+    function setLanguage(lang) {
+      const dict = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.placeholder = dict[key];
+      });
+
+      const langNames = { en: '🌐 English', ur: '🌐 اردو', ar: '🌐 العربية' };
+      footerLang.textContent = langNames[lang];
+      localStorage.setItem('preferredLang', lang);
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function startCountdown() {
+      let total = 4 * 24 * 60 * 60 + 13 * 60 * 60 + 34 * 60 + 56;
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minsEl = document.getElementById('mins');
+      const secsEl = document.getElementById('secs');
+
+      setInterval(() => {
+        if (total < 0) return;
+        const days = Math.floor(total / (24 * 60 * 60));
+        const hours = Math.floor((total % (24 * 60 * 60)) / 3600);
+        const mins = Math.floor((total % 3600) / 60);
+        const secs = total % 60;
+
+        daysEl

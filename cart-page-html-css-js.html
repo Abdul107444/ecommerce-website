@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Cart Page</title>
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --primary-dark: #0b5ed7;
+      --success: #08b517;
+      --warning: #ff9017;
+      --danger: #fa3434;
+      --text: #1c1c1c;
+      --muted: #6b7280;
+      --border: #dee2e6;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 10px;
+      --container: 1280px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 160px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #58a6ff, #127fff);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand h1 {
+      color: #6aa7ff;
+      font-size: 28px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .action-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .action-icon {
+      font-size: 20px;
+    }
+
+    .main-wrap {
+      padding: 32px 0 50px;
+    }
+
+    .page-title {
+      font-size: 42px;
+      margin-bottom: 18px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.45fr 0.48fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .cart-card {
+      padding: 14px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 90px 1fr auto auto;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .cart-item:last-of-type {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .item-thumb {
+      width: 82px;
+      height: 82px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #f8fbff, #eef4ff);
+      font-size: 46px;
+      color: #999;
+    }
+
+    .item-content h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .item-meta {
+      color: #8a8f98;
+      margin-bottom: 2px;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .small-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      padding: 7px 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .small-btn.remove {
+      color: var(--danger);
+    }
+
+    .small-btn.save {
+      color: var(--primary);
+    }
+
+    .item-price {
+      font-size: 18px;
+      font-weight: 700;
+      min-width: 85px;
+      text-align: right;
+      padding-top: 4px;
+    }
+
+    .qty-select {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      min-width: 92px;
+      outline: none;
+    }
+
+    .cart-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn,
+    .btn-outline,
+    .btn-success {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--primary);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      width: 100%;
+      font-size: 18px;
+    }
+
+    .sidebar-wrap {
+      display: grid;
+      gap: 14px;
+    }
+
+    .coupon-card,
+    .summary-card {
+      padding: 16px;
+    }
+
+    .coupon-card h3,
+    .summary-card h3,
+    .saved-card h2,
+    .related-services h2 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .coupon-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .coupon-form input {
+      border: none;
+      outline: none;
+      padding: 12px 14px;
+      background: #fff;
+    }
+
+    .coupon-form button {
+      border: none;
+      background: #fff;
+      color: var(--primary);
+      padding: 0 18px;
+      font-weight: 700;
+      cursor: pointer;
+      border-left: 1px solid var(--border);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    .summary-row.discount {
+      color: var(--danger);
+    }
+
+    .summary-row.tax {
+      color: var(--success);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      margin-bottom: 14px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .summary-total strong {
+      font-size: 34px;
+    }
+
+    .payments {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .pay-badge {
+      width: 44px;
+      height: 28px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      background: #fff;
+      color: #666;
+      font-weight: 700;
+    }
+
+    .service-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #eef1f5;
+      display: grid;
+      place-items: center;
+      color: #808b98;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+
+    .service-item strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+
+    .service-item small {
+      color: #8a8f98;
+    }
+
+    .saved-card {
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .saved-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .saved-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #fff;
+    }
+
+    .saved-thumb {
+      height: 210px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f8fbff, #eef4ff);
+      display: grid;
+      place-items: center;
+      font-size: 100px;
+      color: #999;
+    }
+
+    .saved-price {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .saved-title {
+      color: #555;
+      min-height: 48px;
+    }
+
+    .move-btn {
+      width: fit-content;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .discount-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 30px;
+      background: linear-gradient(110deg, #2e7bf6 0%, #2e7bf6 58%, #0d5ad6 58%, #0d5ad6 100%);
+      color: #fff;
+      border-radius: 10px;
+      margin-bottom: 44px;
+      overflow: hidden;
+    }
+
+    .discount-banner h3 {
+      font-size: 36px;
+      margin-bottom: 4px;
+    }
+
+    .discount-banner p {
+      color: rgba(255,255,255,0.82);
+    }
+
+    .shop-btn {
+      border: none;
+      border-radius: 8px;
+      background: #ff9017;
+      color: #fff;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(5, 1fr);
+      gap: 24px;
+      padding: 34px 0;
+    }
+
+    .footer-brand p,
+    .footer-col a {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col h4 {
+      margin-bottom: 6px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .socials span {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #eff6ff;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+    }
+
+    .store-badges {
+      display: grid;
+      gap: 10px;
+    }
+
+    .store-badge {
+      background: #111827;
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      width: fit-content;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 70;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1200px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .saved-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-top {
+        grid-template-columns: 1.4fr repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .service-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cart-item {
+        grid-template-columns: 90px 1fr;
+      }
+
+      .item-price,
+      .qty-select {
+        grid-column: 2 / 3;
+        justify-self: start;
+        text-align: left;
+      }
+
+      .discount-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .page-title,
+      .discount-banner h3 {
+        font-size: 30px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: min(100% - 20px, var(--container));
+      }
+
+      .brand h1 {
+        font-size: 24px;
+      }
+
+      .topbar-inner {
+        justify-content: center;
+      }
+
+      .top-actions {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .cart-footer {
+        flex-direction: column;
+      }
+
+      .saved-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .coupon-form {
+        grid-template-columns: 1fr;
+      }
+
+      .coupon-form button {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding: 12px 14px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">👜</div>
+        <h1 data-i18n="brand">Brand</h1>
+      </a>
+
+      <div class="top-actions">
+        <a class="action-item" href="index.html"><span class="action-icon">🏠</span><span data-i18n="home">Home</span></a>
+        <a class="action-item" href="listing.html"><span class="action-icon">📋</span><span data-i18n="listView">List</span></a>
+        <a class="action-item" href="grid.html"><span class="action-icon">▦</span><span data-i18n="gridView">Grid</span></a>
+        <a class="action-item" href="product-detail.html"><span class="action-icon">🛍</span><span data-i18n="product">Product</span></a>
+        <a class="action-item" href="cart.html"><span class="action-icon">🛒</span><span data-i18n="myCart">My cart</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="container">
+      <h1 class="page-title"><span data-i18n="cartTitle">My cart</span> (<span id="cartCount">3</span>)</h1>
+
+      <section class="layout">
+        <div>
+          <div class="card cart-card">
+            <div id="cartItemsWrap"></div>
+
+            <div class="cart-footer">
+              <a href="index.html" class="btn">← <span data-i18n="backToShop">Back to shop</span></a>
+              <button class="btn-outline" id="removeAllBtn" data-i18n="removeAll">Remove all</button>
+            </div>
+          </div>
+
+          <div class="service-strip related-services">
+            <div class="service-item">
+              <div class="service-icon">🔒</div>
+              <div><strong data-i18n="securePayment">Secure payment</strong><small data-i18n="serviceText">Have you ever finally just</small></div>
+            </div>
+            <div class="service-item">
+              <div class="service-icon">💬</div>
+              <div><strong data-i18n="customerSupport">Customer support</strong><small data-i18n="serviceText">Have you ever finally just</small></div>
+            </div>
+            <div class="service-item">
+              <div class="service-icon">🚚</div>
+              <div><strong data-i18n="freeDelivery">Free delivery</strong><small data-i18n="serviceText">Have you ever finally just</small></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sidebar-wrap">
+          <div class="card coupon-card">
+            <h3 data-i18n="haveCoupon">Have a coupon?</h3>
+            <form class="coupon-form" id="couponForm">
+              <input type="text" id="couponInput" data-i18n-placeholder="addCoupon" placeholder="Add coupon" />
+              <button type="submit" data-i18n="apply">Apply</button>
+            </form>
+          </div>
+
+          <div class="card summary-card">
+            <div class="summary-row"><span data-i18n="subtotal">Subtotal:</span><span id="subtotalValue">$0.00</span></div>
+            <div class="summary-row discount"><span data-i18n="discount">Discount:</span><span id="discountValue">- $0.00</span></div>
+            <div class="summary-row tax"><span data-i18n="tax">Tax:</span><span id="taxValue">+ $0.00</span></div>
+            <div class="summary-total"><span data-i18n="total">Total:</span><strong id="totalValue">$0.00</strong></div>
+            <button class="btn-success" id="checkoutBtn" data-i18n="checkout">Checkout</button>
+            <div class="payments">
+              <div class="pay-badge">AMEX</div>
+              <div class="pay-badge">MC</div>
+              <div class="pay-badge">PP</div>
+              <div class="pay-badge">VISA</div>
+              <div class="pay-badge">Apple</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="card saved-card">
+        <h2 data-i18n="savedForLater">Saved for later</h2>
+        <div class="saved-grid" id="savedGrid"></div>
+      </section>
+
+      <section class="discount-banner">
+        <div>
+          <h3 data-i18n="discountTitle">Super discount on more than 100 USD</h3>
+          <p data-i18n="discountText">Have you ever finally just write dummy info</p>
+        </div>
+        <button class="shop-btn" id="shopNowBtn" data-i18n="shopNow">Shop now</button>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="brand" style="margin-bottom:12px; display:inline-flex;">
+          <div class="brand-logo">👜</div>
+          <h1 style="font-size:26px;">Brand</h1>
+        </a>
+        <p data-i18n="footerText">Best information about the company goes here but now lorem ipsum is</p>
+        <div class="socials">
+          <span>📘</span>
+          <span>🐦</span>
+          <span>💼</span>
+          <span>📸</span>
+          <span>▶</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="index.html">About Us</a>
+        <a href="listing.html">Find store</a>
+        <a href="grid.html">Categories</a>
+        <a href="product-detail.html">Blogs</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Partnership</h4>
+        <a href="index.html">About Us</a>
+        <a href="listing.html">Find store</a>
+        <a href="grid.html">Categories</a>
+        <a href="product-detail.html">Blogs</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Information</h4>
+        <a href="product-detail.html">Help Center</a>
+        <a href="cart.html">Money Refund</a>
+        <a href="listing.html">Shipping</a>
+        <a href="index.html">Contact us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>For users</h4>
+        <a href="index.html">Login</a>
+        <a href="index.html">Register</a>
+        <a href="grid.html">Settings</a>
+        <a href="cart.html">My Orders</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="getApp">Get app</h4>
+        <div class="store-badges">
+          <div class="store-badge"> App Store</div>
+          <div class="store-badge">▶ Google Play</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2023 Ecommerce.</span>
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <select id="langSwitcher">
+          <option value="en">English</option>
+          <option value="ur">اردو</option>
+          <option value="ar">العربية</option>
+        </select>
+        <span id="footerLang">🌐 English</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const defaultCart = [
+      { id: 1, title: 'T-shirts with multiple colors, for men and lady', meta: 'Size: medium, Color: blue, Material: Plastic', seller: 'Seller: Artel Market', price: 78.99, qty: 9, emoji: '👕' },
+      { id: 2, title: 'T-shirts with multiple colors, for men and lady', meta: 'Size: medium, Color: blue, Material: Plastic', seller: 'Seller: Best factory LLC', price: 39.00, qty: 3, emoji: '🎒' },
+      { id: 3, title: 'T-shirts with multiple colors, for men and lady', meta: 'Size: medium, Color: blue, Material: Plastic', seller: 'Seller: Artel Market', price: 170.50, qty: 1, emoji: '🪔' }
+    ];
+
+    const defaultSaved = [
+      { id: 101, title: 'GoPro HERO6 4K Action Camera - Black', price: 99.50, emoji: '📱' },
+      { id: 102, title: 'GoPro HERO6 4K Action Camera - Black', price: 99.50, emoji: '📱' },
+      { id: 103, title: 'GoPro HERO6 4K Action Camera - Black', price: 99.50, emoji: '⌚' },
+      { id: 104, title: 'GoPro HERO6 4K Action Camera - Black', price: 99.50, emoji: '💻' }
+    ];
+
+    const translations = {
+      en: {
+        brand: 'Brand', home: 'Home', listView: 'List', gridView: 'Grid', product: 'Product', myCart: 'My cart',
+        cartTitle: 'My cart', backToShop: 'Back to shop', removeAll: 'Remove all', securePayment: 'Secure payment', customerSupport: 'Customer support', freeDelivery: 'Free delivery', serviceText: 'Have you ever finally just', haveCoupon: 'Have a coupon?', addCoupon: 'Add coupon', apply: 'Apply', subtotal: 'Subtotal:', discount: 'Discount:', tax: 'Tax:', total: 'Total:', checkout: 'Checkout', savedForLater: 'Saved for later', moveToCart: 'Move to cart', discountTitle: 'Super discount on more than 100 USD', discountText: 'Have you ever finally just write dummy info', shopNow: 'Shop now', footerText: 'Best information about the company goes here but now lorem ipsum is', getApp: 'Get app', remove: 'Remove', saveForLaterBtn: 'Save for later', qty: 'Qty', couponApplied: 'Coupon applied successfully!', checkoutToast: 'Checkout process can be connected with backend.', shopToast: 'Opening shopping flow.', movedToSaved: 'Item saved for later.', movedToCartToast: 'Item moved to cart.', removedToast: 'Item removed from cart.', allRemovedToast: 'All cart items removed.'
+      },
+      ur: {
+        brand: 'برانڈ', home: 'ہوم', listView: 'لسٹ', gridView: 'گرڈ', product: 'پروڈکٹ', myCart: 'میرا کارٹ',
+        cartTitle: 'میرا کارٹ', backToShop: 'واپس خریداری پر', removeAll: 'سب ہٹا دیں', securePayment: 'محفوظ ادائیگی', customerSupport: 'کسٹمر سپورٹ', freeDelivery: 'فری ڈیلیوری', serviceText: 'کیا آپ نے کبھی آخر میں', haveCoupon: 'کوپن ہے؟', addCoupon: 'کوپن شامل کریں', apply: 'لاگو کریں', subtotal: 'سب ٹوٹل:', discount: 'ڈسکاؤنٹ:', tax: 'ٹیکس:', total: 'کل:', checkout: 'چیک آؤٹ', savedForLater: 'بعد کے لیے محفوظ', moveToCart: 'کارٹ میں منتقل کریں', discountTitle: '100 ڈالر سے زیادہ پر سپر ڈسکاؤنٹ', discountText: 'یہاں آپ مختصر آفر لکھ سکتے ہیں', shopNow: 'ابھی خریدیں', footerText: 'کمپنی کے بارے میں بہترین معلومات یہاں شامل کی جا سکتی ہیں', getApp: 'ایپ حاصل کریں', remove: 'ہٹائیں', saveForLaterBtn: 'بعد کے لیے محفوظ کریں', qty: 'مقدار', couponApplied: 'کوپن کامیابی سے لاگو ہو گیا!', checkoutToast: 'چیک آؤٹ کو بیک اینڈ کے ساتھ کنیکٹ کیا جا سکتا ہے۔', shopToast: 'شاپنگ فلو کھولا جا رہا ہے۔', movedToSaved: 'آئٹم بعد کے لیے محفوظ ہو گئی۔', movedToCartToast: 'آئٹم کارٹ میں منتقل ہو گئی۔', removedToast: 'آئٹم کارٹ سے ہٹا دی گئی۔', allRemovedToast: 'کارٹ کی تمام آئٹمز ہٹا دی گئیں۔'
+      },
+      ar: {
+        brand: 'العلامة', home: 'الرئيسية', listView: 'قائمة', gridView: 'شبكة', product: 'المنتج', myCart: 'سلتي',
+        cartTitle: 'سلتي', backToShop: 'العودة للتسوق', removeAll: 'إزالة الكل', securePayment: 'دفع آمن', customerSupport: 'دعم العملاء', freeDelivery: 'توصيل مجاني', serviceText: 'هل سبق أن كتبت أخيرًا', haveCoupon: 'هل لديك كوبون؟', addCoupon: 'أضف كوبون', apply: 'تطبيق', subtotal: 'الإجمالي الفرعي:', discount: 'الخصم:', tax: 'الضريبة:', total: 'الإجمالي:', checkout: 'إتمام الشراء', savedForLater: 'محفوظ لوقت لاحق', moveToCart: 'انقل إلى السلة', discountTitle: 'خصم كبير على أكثر من 100 دولار', discountText: 'يمكنك كتابة معلومات مختصرة عن العرض هنا', shopNow: 'تسوق الآن', footerText: 'يمكن وضع أفضل معلومات عن الشركة هنا', getApp: 'احصل على التطبيق', remove: 'إزالة', saveForLaterBtn: 'حفظ لوقت لاحق', qty: 'الكمية', couponApplied: 'تم تطبيق الكوبون بنجاح!', checkoutToast: 'يمكن ربط عملية الدفع مع الواجهة الخلفية.', shopToast: 'جاري فتح مسار التسوق.', movedToSaved: 'تم حفظ العنصر لوقت لاحق.', movedToCartToast: 'تم نقل العنصر إلى السلة.', removedToast: 'تمت إزالة العنصر من السلة.', allRemovedToast: 'تمت إزالة كل عناصر السلة.'
+      }
+    };
+
+    const state = {
+      lang: localStorage.getItem('preferredLang') || 'en',
+      cart: JSON.parse(localStorage.getItem('cartPageItems') || 'null') || defaultCart,
+      saved: JSON.parse(localStorage.getItem('cartSavedItems') || 'null') || defaultSaved,
+      couponDiscount: Number(localStorage.getItem('cartCouponDiscount') || 60)
+    };
+
+    const cartItemsWrap = document.getElementById('cartItemsWrap');
+    const savedGrid = document.getElementById('savedGrid');
+    const cartCount = document.getElementById('cartCount');
+    const subtotalValue = document.getElementById('subtotalValue');
+    const discountValue = document.getElementById('discountValue');
+    const taxValue = document.getElementById('taxValue');
+    const totalValue = document.getElementById('totalValue');
+    const toast = document.getElementById('toast');
+    const langSwitcher = document.getElementById('langSwitcher');
+    const footerLang = document.getElementById('footerLang');
+
+    function dict() {
+      return translations[state.lang] || translations.en;
+    }
+
+    function saveState() {
+      localStorage.setItem('preferredLang', state.lang);
+      localStorage.setItem('cartPageItems', JSON.stringify(state.cart));
+      localStorage.setItem('cartSavedItems', JSON.stringify(state.saved));
+      localStorage.setItem('cartCouponDiscount', String(state.couponDiscount));
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function formatPrice(value) {
+      return `$${value.toFixed(2)}`;
+    }
+
+    function renderCart() {
+      const d = dict();
+      cartItemsWrap.innerHTML = '';
+      cartCount.textContent = state.cart.length;
+
+      if (!state.cart.length) {
+        cartItemsWrap.innerHTML = `<div style="padding:30px 0; color:#6b7280;">${d.myCart} is empty.</div>`;
+      }
+
+      state.cart.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <div class="item-thumb">${item.emoji}</div>
+          <div class="item-content">
+            <h3>${item.title}</h3>
+            <div class="item-meta">${item.meta}</div>
+            <div class="item-meta">${item.seller}</div>
+            <div class="item-actions">
+              <button class="small-btn remove" data-action="remove" data-id="${item.id}">${d.remove}</button>
+              <button class="small-btn save" data-action="save" data-id="${item.id}">${d.saveForLaterBtn}</button>
+            </div>
+          </div>
+          <div class="item-price">${formatPrice(item.price)}</div>
+          <select class="qty-select" data-id="${item.id}">
+            ${[1,2,3,4,5,6,7,8,9,10].map(n => `<option value="${n}" ${n === item.qty ? 'selected' : ''}>${d.qty}: ${n}</option>`).join('')}
+          </select>
+        `;
+        cartItemsWrap.appendChild(row);
+      });
+
+      document.querySelectorAll('.qty-select').forEach(select => {
+        select.addEventListener('change', e => {
+          const id = Number(e.target.dataset.id);
+          const item = state.cart.find(x => x.id === id);
+          if (item) {
+            item.qty = Number(e.target.value);
+            saveState();
+            updateSummary();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-action="remove"]').forEach(btn => {
+        btn.addEventListener('click', () => removeItem(Number(btn.dataset.id)));
+      });
+
+      document.querySelectorAll('[data-action="save"]').forEach(btn => {
+        btn.addEventListener('click', () => saveForLater(Number(btn.dataset.id)));
+      });
+
+      updateSummary();
+    }
+
+    function renderSaved() {
+      const d = dict();
+      savedGrid.innerHTML = '';
+      state.saved.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'saved-item';
+        card.innerHTML = `
+          <div class="saved-thumb">${item.emoji}</div>
+          <div class="saved-price">${formatPrice(item.price)}</div>
+          <div class="saved-title">${item.title}</div>
+          <button class="move-btn" data-id="${item.id}">🛒 ${d.moveToCart}</button>
+        `;
+        savedGrid.appendChild(card);
+      });
+
+      document.querySelectorAll('.move-btn').forEach(btn => {
+        btn.addEventListener('click', () => moveToCart(Number(btn.dataset.id)));
+      });
+    }
+
+    function updateSummary() {
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = state.cart.length ? state.couponDiscount : 0;
+      const taxable = Math.max(subtotal - discount, 0);
+      const tax = taxable * 0.01;
+      const total = taxable + tax;
+
+      subtotalValue.textContent = formatPrice(subtotal);
+      discountValue.textContent = `- ${formatPrice(discount)}`;
+      taxValue.textContent = `+ ${formatPrice(tax)}`;
+      totalValue.textContent = formatPrice(total);
+    }
+
+    function removeItem(id) {
+      state.cart = state.cart.filter(item => item.id !== id);
+      saveState();
+      renderCart();
+      showToast(dict().removedToast);
+    }
+
+    function saveForLater(id) {
+      const index = state.cart.findIndex(item => item.id === id);
+      if (index > -1) {
+        const [item] = state.cart.splice(index, 1);
+        state.saved.unshift({ id: Date.now(), title: item.title, price: item.price, emoji: item.emoji });
+        saveState();
+        renderCart();
+        renderSaved();
+        showToast(dict().movedToSaved);
+      }
+    }
+
+    function moveToCart(id) {
+      const index = state.saved.findIndex(item => item.id === id);
+      if (index > -1) {
+        const [item] = state.saved.splice(index, 1);
+        state.cart.unshift({ id: Date.now(), title: item.title, meta: 'Size: medium, Color: blue, Material: Plastic', seller: 'Seller: Artel Market', price: item.price, qty: 1, emoji: item.emoji });
+        saveState();
+        renderCart();
+        renderSaved();
+        showToast(dict().movedToCartToast);
+      }
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      const d = dict();
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (d[key]) el.innerHTML = d[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (d[key]) el.placeholder = d[key];
+      });
+
+      footerLang.textContent = lang === 'en' ? '🌐 English' : lang === 'ur' ? '🌐 اردو' : '🌐 العربية';
+      langSwitcher.value = lang;
+      saveState();
+      renderCart();
+      renderSaved();
+    }
+
+    document.getElementById('couponForm').addEventListener('submit', e => {
+      e.preventDefault();
+      state.couponDiscount = 60;
+      saveState();
+      updateSummary();
+      showToast(dict().couponApplied);
+      e.target.reset();
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      showToast(dict().checkoutToast);
+    });
+
+    document.getElementById('shopNowBtn').addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+
+    document.getElementById('removeAllBtn').addEventListener('click', () => {
+      state.cart = [];
+      saveState();
+      renderCart();
+      showToast(dict().allRemovedToast);
+    });
+
+    langSwitcher.addEventListener('change', e => setLanguage(e.target.value));
+
+    setLanguage(state.lang);
+  </script>
+</body>
+</html>

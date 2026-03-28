@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Product Detail Page</title>
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --primary-dark: #0b5ed7;
+      --text: #1c1c1c;
+      --muted: #6b7280;
+      --border: #dee2e6;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --warning: #ff9f1a;
+      --success: #34a853;
+      --danger: #f44336;
+      --soft-orange: #fff3e5;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 10px;
+      --container: 1280px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 160px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #58a6ff, #127fff);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand h1 {
+      color: #6aa7ff;
+      font-size: 28px;
+    }
+
+    .search-area {
+      flex: 1 1 520px;
+      display: flex;
+      align-items: stretch;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .search-area input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      padding: 14px 16px;
+    }
+
+    .search-area select {
+      border: none;
+      border-left: 1px solid var(--border);
+      padding: 0 12px;
+      background: #fff;
+      outline: none;
+    }
+
+    .search-area button {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 0 24px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .search-area button:hover {
+      background: var(--primary-dark);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .action-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .action-icon {
+      font-size: 20px;
+    }
+
+    .nav-row {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .menu-left,
+    .menu-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .menu-left a,
+    .menu-right button,
+    .menu-right select,
+    .hamburger {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: #374151;
+      font-size: 14px;
+    }
+
+    .hamburger {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .breadcrumb {
+      padding: 18px 0 10px;
+      color: #8a8f98;
+      font-size: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb span::after {
+      content: '›';
+      margin-left: 8px;
+      color: #b0b7c3;
+    }
+
+    .breadcrumb span:last-child::after {
+      display: none;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .product-top {
+      display: grid;
+      grid-template-columns: 1.2fr 1.35fr 0.8fr;
+      gap: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .gallery {
+      min-width: 0;
+    }
+
+    .main-image {
+      min-height: 430px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #fafcff, #f1f5fb);
+      font-size: 190px;
+      color: #a0a7b1;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .thumbs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .thumb {
+      width: 54px;
+      height: 54px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 30px;
+      color: #999;
+      transition: 0.2s ease;
+    }
+
+    .thumb.active {
+      border-color: #ffb199;
+      box-shadow: inset 0 0 0 1px #ffb199;
+    }
+
+    .product-info {
+      min-width: 0;
+    }
+
+    .stock {
+      color: var(--success);
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .product-title {
+      font-size: 34px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: #9ca3af;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+
+    .stars {
+      color: var(--warning);
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .score {
+      color: #ff9f2f;
+      font-weight: 700;
+    }
+
+    .price-table {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--soft-orange);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .price-box {
+      padding: 14px 16px;
+      border-right: 1px solid #f0dac1;
+    }
+
+    .price-box:last-child {
+      border-right: none;
+    }
+
+    .price-box strong {
+      display: block;
+      font-size: 34px;
+      font-weight: 800;
+    }
+
+    .price-box small {
+      color: #8a8f98;
+      font-size: 13px;
+    }
+
+    .price-box.featured strong {
+      color: var(--danger);
+    }
+
+    .specs {
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-label {
+      color: #8a8f98;
+    }
+
+    .supplier-card {
+      padding: 14px;
+      height: fit-content;
+    }
+
+    .supplier-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .supplier-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: #d8f4ef;
+      display: grid;
+      place-items: center;
+      color: #65a59c;
+      font-weight: 700;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .supplier-meta strong {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .supplier-points {
+      display: grid;
+      gap: 12px;
+      color: #6b7280;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .supplier-points div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn,
+    .btn-outline {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .save-link {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .details-layout {
+      display: grid;
+      grid-template-columns: 1.5fr 0.48fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .tabs-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .tabs-nav {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 16px 18px;
+      border: none;
+      background: #fff;
+      cursor: pointer;
+      color: #7b8694;
+      font-weight: 700;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-content {
+      padding: 18px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .description-text {
+      color: #555;
+      margin-bottom: 18px;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+    }
+
+    .info-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      vertical-align: top;
+    }
+
+    .info-table td:first-child {
+      width: 150px;
+      background: #f9fafb;
+      color: #666;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 10px;
+      color: #555;
+    }
+
+    .feature-list div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .you-like {
+      padding: 14px;
+      height: fit-content;
+    }
+
+    .you-like h3 {
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+
+    .mini-products {
+      display: grid;
+      gap: 14px;
+    }
+
+    .mini-item {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .mini-thumb {
+      width: 78px;
+      height: 78px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f8fbff, #eef4ff);
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+      color: #999;
+    }
+
+    .mini-info strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 4px;
+      color: #444;
+    }
+
+    .mini-info small {
+      color: #8a8f98;
+    }
+
+    .related-card {
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .related-card h3 {
+      margin-bottom: 14px;
+      font-size: 30px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .related-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .related-thumb {
+      height: 150px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f8fbff, #eef4ff);
+      display: grid;
+      place-items: center;
+      font-size: 74px;
+      color: #999;
+    }
+
+    .related-item strong {
+      font-size: 18px;
+      color: #555;
+    }
+
+    .related-item small {
+      color: #8a8f98;
+      font-size: 15px;
+    }
+
+    .discount-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 30px;
+      background: linear-gradient(110deg, #2e7bf6 0%, #2e7bf6 58%, #0d5ad6 58%, #0d5ad6 100%);
+      color: #fff;
+      border-radius: 10px;
+      margin-bottom: 44px;
+      overflow: hidden;
+    }
+
+    .discount-banner h3 {
+      font-size: 36px;
+      margin-bottom: 4px;
+    }
+
+    .discount-banner p {
+      color: rgba(255,255,255,0.82);
+    }
+
+    .shop-btn {
+      border: none;
+      border-radius: 8px;
+      background: #ff9017;
+      color: #fff;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(5, 1fr);
+      gap: 24px;
+      padding: 34px 0;
+    }
+
+    .footer-brand p,
+    .footer-col a {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col h4 {
+      margin-bottom: 6px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .socials span {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #eff6ff;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+    }
+
+    .store-badges {
+      display: grid;
+      gap: 10px;
+    }
+
+    .store-badge {
+      background: #111827;
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      width: fit-content;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 70;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1200px) {
+      .product-top,
+      .details-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .related-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .footer-top {
+        grid-template-columns: 1.4fr repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .menu-left {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 10px;
+      }
+
+      .menu-left.show {
+        display: flex;
+      }
+
+      .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar-inner,
+      .nav-inner {
+        align-items: stretch;
+      }
+
+      .search-area {
+        order: 3;
+        width: 100%;
+      }
+
+      .top-actions {
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .product-title,
+      .discount-banner h3 {
+        font-size: 28px;
+      }
+
+      .price-table {
+        grid-template-columns: 1fr;
+      }
+
+      .price-box {
+        border-right: none;
+        border-bottom: 1px solid #f0dac1;
+      }
+
+      .price-box:last-child {
+        border-bottom: none;
+      }
+
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .related-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .discount-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: min(100% - 20px, var(--container));
+      }
+
+      .brand h1 {
+        font-size: 24px;
+      }
+
+      .search-area {
+        flex-direction: column;
+        border: none;
+        gap: 10px;
+        background: transparent;
+      }
+
+      .search-area input,
+      .search-area select,
+      .search-area button {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        min-height: 48px;
+      }
+
+      .main-image {
+        min-height: 280px;
+        font-size: 120px;
+      }
+
+      .thumb {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+      }
+
+      .related-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">👜</div>
+        <h1 data-i18n="brand">Brand</h1>
+      </a>
+
+      <form class="search-area" id="searchForm">
+        <input type="text" data-i18n-placeholder="searchPlaceholder" placeholder="Search" />
+        <select>
+          <option data-i18n="allCategory">All category</option>
+          <option>T-shirts</option>
+          <option>Fashion</option>
+          <option>Accessories</option>
+        </select>
+        <button type="submit" data-i18n="searchBtn">Search</button>
+      </form>
+
+      <div class="top-actions">
+        <div class="action-item"><span class="action-icon">👤</span><span data-i18n="profile">Profile</span></div>
+        <div class="action-item"><span class="action-icon">💬</span><span data-i18n="message">Message</span></div>
+        <div class="action-item"><span class="action-icon">❤</span><span data-i18n="orders">Orders</span></div>
+        <div class="action-item"><span class="action-icon">🛒</span><span data-i18n="cart">My cart</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-row">
+    <div class="container nav-inner">
+      <div class="menu-left" id="mobileNav">
+        <button class="hamburger"><span>☰</span><span data-i18n="allCategory">All category</span></button>
+        <a href="index.html" data-i18n="homeLink">Home</a>
+        <a href="#" data-i18n="hotOffers">Hot offers</a>
+        <a href="#" data-i18n="giftBoxes">Gift boxes</a>
+        <a href="#" data-i18n="projects">Projects</a>
+        <a href="#" data-i18n="menuItem">Menu item</a>
+        <a href="#" data-i18n="help">Help</a>
+      </div>
+
+      <button class="hamburger mobile-menu-btn" id="menuToggle"><span>☰</span><span>Menu</span></button>
+
+      <div class="menu-right">
+        <select id="langSwitcher">
+          <option value="en">English</option>
+          <option value="ur">اردو</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button>🚚 <span data-i18n="shipTo">Ship to</span> 🇩🇪</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb">
+        <span data-i18n="homeLink">Home</span>
+        <span data-i18n="clothing">Clothing</span>
+        <span data-i18n="mensWear">Men's wear</span>
+        <span data-i18n="summerClothing">Summer clothing</span>
+      </nav>
+
+      <section class="card product-top">
+        <div class="gallery">
+          <div class="main-image" id="mainImage">👕</div>
+          <div class="thumbs" id="thumbsWrap">
+            <button class="thumb active" data-image="👕" type="button">👕</button>
+            <button class="thumb" data-image="👔" type="button">👔</button>
+            <button class="thumb" data-image="🧥" type="button">🧥</button>
+            <button class="thumb" data-image="👚" type="button">👚</button>
+            <button class="thumb" data-image="🧵" type="button">🧵</button>
+            <button class="thumb" data-image="👕" type="button">👕</button>
+          </div>
+        </div>
+
+        <div class="product-info">
+          <div class="stock">✔ <span data-i18n="inStock">In stock</span></div>
+          <h1 class="product-title" data-i18n="productTitle">Mens Long Sleeve T-shirt Cotton Base Layer Slim Muscle</h1>
+          <div class="meta-row">
+            <span class="stars">★★★★☆</span>
+            <span class="score">9.3</span>
+            <span>💬 <span data-i18n="reviewsText">32 reviews</span></span>
+            <span>🛍 <span data-i18n="soldText">154 sold</span></span>
+          </div>
+
+          <div class="price-table">
+            <div class="price-box featured">
+              <strong>$98.00</strong>
+              <small data-i18n="pcs1">50-100 pcs</small>
+            </div>
+            <div class="price-box">
+              <strong>$90.00</strong>
+              <small data-i18n="pcs2">100-700 pcs</small>
+            </div>
+            <div class="price-box">
+              <strong>$78.00</strong>
+              <small data-i18n="pcs3">700+ pcs</small>
+            </div>
+          </div>
+
+          <div class="specs">
+            <div class="spec-row"><div class="spec-label" data-i18n="priceLabel">Price:</div><div data-i18n="negotiable">Negotiable</div></div>
+            <div class="spec-row"><div class="spec-label" data-i18n="typeLabel">Type:</div><div data-i18n="typeValue">Classic shoes</div></div>
+            <div class="spec-row"><div class="spec-label" data-i18n="materialLabel">Material:</div><div data-i18n="materialValue">Plastic material</div></div>
+            <div class="spec-row"><div class="spec-label" data-i18n="designLabel">Design:</div><div data-i18n="designValue">Modern nice</div></div>
+            <div class="spec-row"><div class="spec-label" data-i18n="customizationLabel">Customization:</div><div data-i18n="customizationValue">Customized logo and design custom packages</div></div>
+            <div class="spec-row"><div class="spec-label" data-i18n="protectionLabel">Protection:</div><div data-i18n="protectionValue">Refund Policy</div></div>
+            <div class="spec-row"><div class="spec-label" data-i18n="warrantyLabel">Warranty:</div><div data-i18n="warrantyValue">2 years full warranty</div></div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card supplier-card">
+            <div class="supplier-top">
+              <div class="supplier-logo">R</div>
+              <div class="supplier-meta">
+                <span data-i18n="supplierLabel">Supplier</span>
+                <strong>Guanjoi Trading LLC</strong>
+              </div>
+            </div>
+
+            <div class="supplier-points">
+              <div>🇩🇪 <span data-i18n="supplierLocation">Germany, Berlin</span></div>
+              <div>🛡 <span data-i18n="verifiedSeller">Verified Seller</span></div>
+              <div>🌐 <span data-i18n="worldwideShipping">Worldwide shipping</span></div>
+            </div>
+
+            <button class="btn" id="sendInquiryBtn" data-i18n="sendInquiry">Send inquiry</button>
+            <button class="btn-outline" id="sellerProfileBtn" data-i18n="sellerProfile">Seller's profile</button>
+          </div>
+
+          <div class="save-link" id="saveProductBtn">♡ <span data-i18n="saveForLater">Save for later</span></div>
+        </aside>
+      </section>
+
+      <section class="details-layout">
+        <div class="card tabs-card">
+          <div class="tabs-nav">
+            <button class="tab-btn active" type="button" data-tab="description" data-i18n="tabDescription">Description</button>
+            <button class="tab-btn" type="button" data-tab="reviews" data-i18n="tabReviews">Reviews</button>
+            <button class="tab-btn" type="button" data-tab="shipping" data-i18n="tabShipping">Shipping</button>
+            <button class="tab-btn" type="button" data-tab="seller" data-i18n="tabAboutSeller">About seller</button>
+          </div>
+
+          <div class="tab-content">
+            <div class="tab-panel active" id="description">
+              <p class="description-text" data-i18n="descriptionText">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+
+              <table class="info-table">
+                <tr><td data-i18n="modelLabel">Model</td><td>#8786867</td></tr>
+                <tr><td data-i18n="styleLabel">Style</td><td data-i18n="styleValue">Classic style</td></tr>
+                <tr><td data-i18n="certificateLabel">Certificate</td><td>ISO-898921212</td></tr>
+                <tr><td data-i18n="sizeLabel">Size</td><td>34mm x 450mm x 19mm</td></tr>
+                <tr><td data-i18n="memoryLabel">Memory</td><td>36GB RAM</td></tr>
+              </table>
+
+              <div class="feature-list">
+                <div>✔ <span data-i18n="feature1">Some great feature name here</span></div>
+                <div>✔ <span data-i18n="feature2">Lorem ipsum dolor sit amet, consectetur</span></div>
+                <div>✔ <span data-i18n="feature3">Duis aute irure dolor in reprehenderit</span></div>
+                <div>✔ <span data-i18n="feature4">Some great feature name here</span></div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="reviews">
+              <p class="description-text" data-i18n="reviewsPanel">Customers like the product quality, material finishing, and lightweight comfort. Average rating is high and repeat buyers are common for bulk orders.</p>
+            </div>
+
+            <div class="tab-panel" id="shipping">
+              <p class="description-text" data-i18n="shippingPanel">Shipping available worldwide. Fast dispatch for ready stock items. Estimated delivery depends on region and shipping method selected during checkout.</p>
+            </div>
+
+            <div class="tab-panel" id="seller">
+              <p class="description-text" data-i18n="sellerPanel">This supplier is verified and has experience in international product sourcing, wholesale support, and bulk order fulfillment for fashion items.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card you-like">
+          <h3 data-i18n="youMayLike">You may like</h3>
+          <div class="mini-products">
+            <div class="mini-item"><div class="mini-thumb">🧥</div><div class="mini-info"><strong data-i18n="like1">Men Blazers Sets Elegant Formal</strong><small>$7.00 - $99.50</small></div></div>
+            <div class="mini-item"><div class="mini-thumb">👕</div><div class="mini-info"><strong data-i18n="like2">Men Shirt Sleeve Polo Contrast</strong><small>$7.00 - $99.50</small></div></div>
+            <div class="mini-item"><div class="mini-thumb">🧥</div><div class="mini-info"><strong data-i18n="like3">Apple Watch Series Space Gray</strong><small>$7.00 - $99.50</small></div></div>
+            <div class="mini-item"><div class="mini-thumb">👕</div><div class="mini-info"><strong data-i18n="like4">Basketball Crew Socks Long Stuff</strong><small>$7.00 - $99.50</small></div></div>
+            <div class="mini-item"><div class="mini-thumb">🎒</div><div class="mini-info"><strong data-i18n="like5">New Summer Men's castrol T-Shirts</strong><small>$7.00 - $99.50</small></div></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="card related-card">
+        <h3 data-i18n="relatedProducts">Related products</h3>
+        <div class="related-grid">
+          <div class="related-item"><div class="related-thumb">👝</div><strong data-i18n="related1">Xiaomi Redmi 8 Original</strong><small>$32.00-$40.00</small></div>
+          <div class="related-item"><div class="related-thumb">⌚</div><strong data-i18n="related2">Xiaomi Redmi 8 Original</strong><small>$32.00-$40.00</small></div>
+          <div class="related-item"><div class="related-thumb">🎧</div><strong data-i18n="related3">Xiaomi Redmi 8 Original</strong><small>$32.00-$40.00</small></div>
+          <div class="related-item"><div class="related-thumb">🩳</div><strong data-i18n="related4">Xiaomi Redmi 8 Original</strong><small>$32.00-$40.00</small></div>
+          <div class="related-item"><div class="related-thumb">☕</div><strong data-i18n="related5">Xiaomi Redmi 8 Original</strong><small>$32.00-$40.00</small></div>
+          <div class="related-item"><div class="related-thumb">👛</div><strong data-i18n="related6">Xiaomi Redmi 8 Original</strong><small>$32.00-$40.00</small></div>
+        </div>
+      </section>
+
+      <section class="discount-banner">
+        <div>
+          <h3 data-i18n="discountTitle">Super discount on more than 100 USD</h3>
+          <p data-i18n="discountText">Have you ever finally just write dummy info</p>
+        </div>
+        <button class="shop-btn" id="shopNowBtn" data-i18n="shopNow">Shop now</button>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="brand" style="margin-bottom:12px; display:inline-flex;">
+          <div class="brand-logo">👜</div>
+          <h1 style="font-size:26px;">Brand</h1>
+        </a>
+        <p data-i18n="footerText">Best information about the company goes here but now lorem ipsum is</p>
+        <div class="socials">
+          <span>📘</span>
+          <span>🐦</span>
+          <span>💼</span>
+          <span>📸</span>
+          <span>▶</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="#">About Us</a>
+        <a href="#">Find store</a>
+        <a href="#">Categories</a>
+        <a href="#">Blogs</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Partnership</h4>
+        <a href="#">About Us</a>
+        <a href="#">Find store</a>
+        <a href="#">Categories</a>
+        <a href="#">Blogs</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Information</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Money Refund</a>
+        <a href="#">Shipping</a>
+        <a href="#">Contact us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>For users</h4>
+        <a href="#">Login</a>
+        <a href="#">Register</a>
+        <a href="#">Settings</a>
+        <a href="#">My Orders</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="getApp">Get app</h4>
+        <div class="store-badges">
+          <div class="store-badge"> App Store</div>
+          <div class="store-badge">▶ Google Play</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2023 Ecommerce.</span>
+      <span id="footerLang">🌐 English</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const translations = {
+      en: {
+        brand: 'Brand',
+        searchPlaceholder: 'Search',
+        allCategory: 'All category',
+        searchBtn: 'Search',
+        profile: 'Profile',
+        message: 'Message',
+        orders: 'Orders',
+        cart: 'My cart',
+        homeLink: 'Home',
+        hotOffers: 'Hot offers',
+        giftBoxes: 'Gift boxes',
+        projects: 'Projects',
+        menuItem: 'Menu item',
+        help: 'Help',
+        shipTo: 'Ship to',
+        clothing: 'Clothing',
+        mensWear: "Men's wear",
+        summerClothing: 'Summer clothing',
+        inStock: 'In stock',
+        productTitle: 'Mens Long Sleeve T-shirt Cotton Base Layer Slim Muscle',
+        reviewsText: '32 reviews',
+        soldText: '154 sold',
+        pcs1: '50-100 pcs',
+        pcs2: '100-700 pcs',
+        pcs3: '700+ pcs',
+        priceLabel: 'Price:',
+        negotiable: 'Negotiable',
+        typeLabel: 'Type:',
+        typeValue: 'Classic shoes',
+        materialLabel: 'Material:',
+        materialValue: 'Plastic material',
+        designLabel: 'Design:',
+        designValue: 'Modern nice',
+        customizationLabel: 'Customization:',
+        customizationValue: 'Customized logo and design custom packages',
+        protectionLabel: 'Protection:',
+        protectionValue: 'Refund Policy',
+        warrantyLabel: 'Warranty:',
+        warrantyValue: '2 years full warranty',
+        supplierLabel: 'Supplier',
+        supplierLocation: 'Germany, Berlin',
+        verifiedSeller: 'Verified Seller',
+        worldwideShipping: 'Worldwide shipping',
+        sendInquiry: 'Send inquiry',
+        sellerProfile: "Seller's profile",
+        saveForLater: 'Save for later',
+        tabDescription: 'Description',
+        tabReviews: 'Reviews',
+        tabShipping: 'Shipping',
+        tabAboutSeller: 'About seller',
+        descriptionText: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+        modelLabel: 'Model',
+        styleLabel: 'Style',
+        styleValue: 'Classic style',
+        certificateLabel: 'Certificate',
+        sizeLabel: 'Size',
+        memoryLabel: 'Memory',
+        feature1: 'Some great feature name here',
+        feature2: 'Lorem ipsum dolor sit amet, consectetur',
+        feature3: 'Duis aute irure dolor in reprehenderit',
+        feature4: 'Some great feature name here',
+        reviewsPanel: 'Customers like the product quality, material finishing, and lightweight comfort. Average rating is high and repeat buyers are common for bulk orders.',
+        shippingPanel: 'Shipping available worldwide. Fast dispatch for ready stock items. Estimated delivery depends on region and shipping method selected during checkout.',
+        sellerPanel: 'This supplier is verified and has experience in international product sourcing, wholesale support, and bulk order fulfillment for fashion items.',
+        youMayLike: 'You may like',
+        like1: 'Men Blazers Sets Elegant Formal',
+        like2: 'Men Shirt Sleeve Polo Contrast',
+        like3: 'Apple Watch Series Space Gray',
+        like4: 'Basketball Crew Socks Long Stuff',
+        like5: "New Summer Men's castrol T-Shirts",
+        relatedProducts: 'Related products',
+        related1: 'Xiaomi Redmi 8 Original',
+        related2: 'Xiaomi Redmi 8 Original',
+        related3: 'Xiaomi Redmi 8 Original',
+        related4: 'Xiaomi Redmi 8 Original',
+        related5: 'Xiaomi Redmi 8 Original',
+        related6: 'Xiaomi Redmi 8 Original',
+        discountTitle: 'Super discount on more than 100 USD',
+        discountText: 'Have you ever finally just write dummy info',
+        shopNow: 'Shop now',
+        footerText: 'Best information about the company goes here but now lorem ipsum is',
+        getApp: 'Get app',
+        searchToast: 'Search feature is ready to connect with backend.',
+        inquiryToast: 'Inquiry sent successfully!',
+        profileToast: 'Seller profile page can be connected next.',
+        saveToast: 'Product saved for later.',
+        unsaveToast: 'Product removed from saved items.',
+        shopToast: 'Shop now button clicked.'
+      },
+      ur: {
+        brand: 'برانڈ',
+        searchPlaceholder: 'تلاش کریں',
+        allCategory: 'تمام کیٹیگری',
+        searchBtn: 'سرچ',
+        profile: 'پروفائل',
+        message: 'پیغام',
+        orders: 'آرڈرز',
+        cart: 'میرا کارٹ',
+        homeLink: 'ہوم',
+        hotOffers: 'ہاٹ آفرز',
+        giftBoxes: 'گفٹ باکسز',
+        projects: 'پروجیکٹس',
+        menuItem: 'مینو آئٹم',
+        help: 'مدد',
+        shipTo: 'شپ ٹو',
+        clothing: 'کپڑے',
+        mensWear: 'مردانہ ملبوسات',
+        summerClothing: 'گرمیوں کے کپڑے',
+        inStock: 'اسٹاک میں موجود',
+        productTitle: 'مینز لانگ سلیو ٹی شرٹ کاٹن بیس لیئر سلم مسل',
+        reviewsText: '32 ریویوز',
+        soldText: '154 فروخت',
+        pcs1: '50-100 پیس',
+        pcs2: '100-700 پیس',
+        pcs3: '700+ پیس',
+        priceLabel: 'قیمت:',
+        negotiable: 'قابلِ بات چیت',
+        typeLabel: 'قسم:',
+        typeValue: 'کلاسک شوز',
+        materialLabel: 'میٹیریل:',
+        materialValue: 'پلاسٹک میٹیریل',
+        designLabel: 'ڈیزائن:',
+        designValue: 'ماڈرن نائس',
+        customizationLabel: 'کسٹمائزیشن:',
+        customizationValue: 'کسٹم لوگو اور ڈیزائن پیکیجز',
+        protectionLabel: 'تحفظ:',
+        protectionValue: 'ریفنڈ پالیسی',
+        warrantyLabel: 'وارنٹی:',
+        warrantyValue: '2 سال مکمل وارنٹی',
+        supplierLabel: 'سپلائر',
+        supplierLocation: 'جرمنی، برلن',
+        verifiedSeller: 'ویریفائیڈ سیلر',
+        worldwideShipping: 'دنیا بھر میں شپنگ',
+        sendInquiry: 'انکوائری بھیجیں',
+        sellerProfile: 'سیلر پروفائل',
+        saveForLater: 'بعد کے لیے محفوظ کریں',
+        tabDescription: 'تفصیل',
+        tabReviews: 'ریویوز',
+        tabShipping: 'شپنگ',
+        tabAboutSeller: 'سیلر کے بارے میں',
+        descriptionText: 'یہ ایک اعلیٰ معیار کی پروڈکٹ ہے جس کی میٹیریل فنشنگ اچھی ہے اور روزمرہ استعمال کے لیے موزوں ہے۔ اس میں آرام دہ کپڑا، اچھا ڈیزائن، اور طویل استعمال کے لیے مضبوط کوالٹی موجود ہے۔',
+        modelLabel: 'ماڈل',
+        styleLabel: 'اسٹائل',
+        styleValue: 'کلاسک اسٹائل',
+        certificateLabel: 'سرٹیفکیٹ',
+        sizeLabel: 'سائز',
+        memoryLabel: 'میموری',
+        feature1: 'بہت اچھا فیچر یہاں موجود ہے',
+        feature2: 'لورم ایپسم ڈولر سٹ امیٹ',
+        feature3: 'اس میں بہترین پرفارمنس شامل ہے',
+        feature4: 'ایک اور بہترین فیچر یہاں موجود ہے',
+        reviewsPanel: 'کسٹمرز کو اس پروڈکٹ کی کوالٹی، آرام اور فنشنگ پسند آئی۔ ریٹنگ اچھی ہے اور دوبارہ خریدنے والے بھی کافی ہیں۔',
+        shippingPanel: 'دنیا بھر میں شپنگ دستیاب ہے۔ اسٹاک آئٹمز جلد بھیجے جاتے ہیں۔ ڈیلیوری وقت علاقے اور شپنگ طریقے کے مطابق مختلف ہو سکتا ہے۔',
+        sellerPanel: 'یہ سپلائر ویریفائیڈ ہے اور انٹرنیشنل سورسنگ، ہول سیل سپورٹ، اور بلک آرڈرز میں تجربہ رکھتا ہے۔',
+        youMayLike: 'آپ کو یہ بھی پسند آ سکتا ہے',
+        like1: 'مین بلیزرز سیٹ ایلیگنٹ فارمل',
+        like2: 'مین شرٹ سلیو پولو کانٹراسٹ',
+        like3: 'ایپل واچ سیریز اسپیس گرے',
+        like4: 'باسکٹ بال کریو ساکس لانگ اسٹف',
+        like5: 'نئی سمر مینز ٹی شرٹس',
+        relatedProducts: 'متعلقہ پروڈکٹس',
+        related1: 'شیاؤمی ریڈمی 8 اوریجنل',
+        related2: 'شیاؤمی ریڈمی 8 اوریجنل',
+        related3: 'شیاؤمی ریڈمی 8 اوریجنل',
+        related4: 'شیاؤمی ریڈمی 8 اوریجنل',
+        related5: 'شیاؤمی ریڈمی 8 اوریجنل',
+        related6: 'شیاؤمی ریڈمی 8 اوریجنل',
+        discountTitle: '100 ڈالر سے زیادہ پر سپر ڈسکاؤنٹ',
+        discountText: 'یہاں آپ اپنی آفر کی مختصر معلومات لکھ سکتے ہیں',
+        shopNow: 'ابھی خریدیں',
+        footerText: 'کمپنی کے بارے میں بہترین معلومات یہاں شامل کی جا سکتی ہیں',
+        getApp: 'ایپ حاصل کریں',
+        searchToast: 'سرچ فیچر بیک اینڈ کے ساتھ جوڑنے کے لیے تیار ہے۔',
+        inquiryToast: 'انکوائری کامیابی سے بھیج دی گئی!',
+        profileToast: 'سیلر پروفائل پیج بعد میں کنیکٹ کیا جا سکتا ہے۔',
+        saveToast: 'پروڈکٹ بعد کے لیے محفوظ کر دی گئی۔',
+        unsaveToast: 'پروڈکٹ محفوظ شدہ فہرست سے ہٹا دی گئی۔',
+        shopToast: 'شاپ ناؤ بٹن پر کلک کیا گیا۔'
+      },
+      ar: {
+        brand: 'العلامة',
+        searchPlaceholder: 'ابحث',
+        allCategory: 'كل الفئات',
+        searchBtn: 'بحث',
+        profile: 'الملف الشخصي',
+        message: 'الرسائل',
+        orders: 'الطلبات',
+        cart: 'سلتي',
+        homeLink: 'الرئيسية',
+        hotOffers: 'العروض الساخنة',
+        giftBoxes: 'صناديق الهدايا',
+        projects: 'المشاريع',
+        menuItem: 'عنصر القائمة',
+        help: 'مساعدة',
+        shipTo: 'الشحن إلى',
+        clothing: 'الملابس',
+        mensWear: 'ملابس الرجال',
+        summerClothing: 'ملابس الصيف',
+        inStock: 'متوفر في المخزون',
+        productTitle: 'تي شيرت رجالي بأكمام طويلة من القطن بطبقة أساسية وقصة نحيفة',
+        reviewsText: '32 مراجعة',
+        soldText: '154 تم بيعها',
+        pcs1: '50-100 قطعة',
+        pcs2: '100-700 قطعة',
+        pcs3: '700+ قطعة',
+        priceLabel: 'السعر:',
+        negotiable: 'قابل للتفاوض',
+        typeLabel: 'النوع:',
+        typeValue: 'أحذية كلاسيكية',
+        materialLabel: 'الخامة:',
+        materialValue: 'خامة بلاستيكية',
+        designLabel: 'التصميم:',
+        designValue: 'تصميم عصري',
+        customizationLabel: 'التخصيص:',
+        customizationValue: 'شعار مخصص وتصميم وتغليف مخصص',
+        protectionLabel: 'الحماية:',
+        protectionValue: 'سياسة استرداد',
+        warrantyLabel: 'الضمان:',
+        warrantyValue: 'ضمان كامل لمدة سنتين',
+        supplierLabel: 'المورد',
+        supplierLocation: 'ألمانيا، برلين',
+        verifiedSeller: 'بائع موثق',
+        worldwideShipping: 'شحن عالمي',
+        sendInquiry: 'إرسال استفسار',
+        sellerProfile: 'ملف البائع',
+        saveForLater: 'حفظ لوقت لاحق',
+        tabDescription: 'الوصف',
+        tabReviews: 'المراجعات',
+        tabShipping: 'الشحن',
+        tabAboutSeller: 'عن البائع',
+        descriptionText: 'هذا المنتج يتميز بجودة عالية وخامة مريحة وتصميم مناسب للاستخدام اليومي. كما يوفر مظهراً عملياً وأنيقاً مع تحمل جيد للاستخدام الطويل.',
+        modelLabel: 'الموديل',
+        styleLabel: 'النمط',
+        styleValue: 'نمط كلاسيكي',
+        certificateLabel: 'الشهادة',
+        sizeLabel: 'المقاس',
+        memoryLabel: 'الذاكرة',
+        feature1: 'ميزة رائعة موجودة هنا',
+        feature2: 'لوريم إيبسوم دولور سيت أميت',
+        feature3: 'أداء ممتاز في الاستخدام',
+        feature4: 'ميزة رائعة أخرى هنا',
+        reviewsPanel: 'أعجب العملاء بجودة المنتج والخامة والراحة. التقييم مرتفع ويوجد عدد جيد من المشترين المتكررين.',
+        shippingPanel: 'يتوفر الشحن إلى جميع أنحاء العالم. يتم إرسال المنتجات الجاهزة بسرعة. يختلف وقت التسليم حسب المنطقة وطريقة الشحن.',
+        sellerPanel: 'هذا المورد موثق ولديه خبرة في التوريد الدولي ودعم الجملة وتنفيذ الطلبات الكبيرة لمنتجات الأزياء.',
+        youMayLike: 'قد يعجبك أيضًا',
+        like1: 'بدلات بليزر رجالية رسمية أنيقة',
+        like2: 'قميص رجالي بولو بأكمام قصيرة',
+        like3: 'ساعة آبل إصدار سبيس جراي',
+        like4: 'جوارب كرة سلة طويلة',
+        like5: 'تي شيرتات صيفية رجالية جديدة',
+        relatedProducts: 'منتجات ذات صلة',
+        related1: 'شاومي ريدمي 8 أصلي',
+        related2: 'شاومي ريدمي 8 أصلي',
+        related3: 'شاومي ريدمي 8 أصلي',
+        related4: 'شاومي ريدمي 8 أصلي',
+        related5: 'شاومي ريدمي 8 أصلي',
+        related6: 'شاومي ريدمي 8 أصلي',
+        discountTitle: 'خصم كبير على أكثر من 100 دولار',
+        discountText: 'يمكنك كتابة معلومات مختصرة عن العرض هنا',
+        shopNow: 'تسوق الآن',
+        footerText: 'يمكن وضع أفضل معلومات عن الشركة هنا',
+        getApp: 'احصل على التطبيق',
+        searchToast: 'ميزة البحث جاهزة للربط مع الواجهة الخلفية.',
+        inquiryToast: 'تم إرسال الاستفسار بنجاح!',
+        profileToast: 'يمكن ربط صفحة ملف البائع لاحقًا.',
+        saveToast: 'تم حفظ المنتج لوقت لاحق.',
+        unsaveToast: 'تمت إزالة المنتج من المحفوظات.',
+        shopToast: 'تم النقر على زر تسوق الآن.'
+      }
+    };
+
+    const state = {
+      lang: localStorage.getItem('preferredLang') || 'en',
+      saved: JSON.parse(localStorage.getItem('savedProductDetail') || 'false')
+    };
+
+    const langSwitcher = document.getElementById('langSwitcher');
+    const footerLang = document.getElementById('footerLang');
+    const toast = document.getElementById('toast');
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const searchForm = document.getElementById('searchForm');
+    const sendInquiryBtn = document.getElementById('sendInquiryBtn');
+    const sellerProfileBtn = document.getElementById('sellerProfileBtn');
+    const saveProductBtn = document.getElementById('saveProductBtn');
+    const shopNowBtn = document.getElementById('shopNowBtn');
+    const mainImage = document.getElementById('mainImage');
+
+    function getDict() {
+      return translations[state.lang] || translations.en;
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      const dict = getDict();
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.placeholder = dict[key];
+      });
+
+      footerLang.textContent = lang === 'en' ? '🌐 English' : lang === 'ur' ? '🌐 اردو' : '🌐 العربية';
+      localStorage.setItem('preferredLang', lang);
+      updateSaveState();
+    }
+
+    function updateSaveState() {
+      const dict = getDict();
+      saveProductBtn.innerHTML = `${state.saved ? '♥' : '♡'} <span>${dict.saveForLater}</span>`;
+      localStorage.setItem('savedProductDetail', JSON.stringify(state.saved));
+    }
+
+    langSwitcher.value = state.lang;
+    langSwitcher.addEventListener('change', e => setLanguage(e.target.value));
+
+    menuToggle.addEventListener('click', () => {
+      mobileNav.classList.toggle('show');
+    });
+
+    searchForm.addEventListener('submit', e => {
+      e.preventDefault();
+      showToast(getDict().searchToast);
+    });
+
+    sendInquiryBtn.addEventListener('click', () => {
+      showToast(getDict().inquiryToast);
+    });
+
+    sellerProfileBtn.addEventListener('click', () => {
+      showToast(getDict().profileToast);
+    });
+
+    saveProductBtn.addEventListener('click', () => {
+      state.saved = !state.saved;
+      updateSaveState();
+      showToast(state.saved ? getDict().saveToast : getDict().unsaveToast);
+    });
+
+    shopNowBtn.addEventListener('click', () => {
+      showToast(getDict().shopToast);
+    });
+
+    document.querySelectorAll('.thumb').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        mainImage.textContent = btn.dataset.image;
+      });
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    setLanguage(state.lang);
+  </script>
+</body>
+</html>
